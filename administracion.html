@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel administrativo, agenda de impresiones 3D y gestión de catálogo de InfoSys.">
+    <meta name="theme-color" content="#243247">
+    <title>InfoSys | Administración</title>
+    <link rel="icon" type="image/png" href="./assets/logo.infosys.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./css/administracion.css">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="nav-brand-group">
+            <button
+                type="button"
+                class="brand-logo-btn"
+                data-logo-lightbox-trigger
+                data-logo-src="./assets/logo.infosys.numero.png"
+                data-logo-alt="Logo de InfoSys"
+                aria-label="Ver logo de InfoSys en grande"
+                title="Ver logo"
+            >
+                <img
+                    src="./assets/logo.infosys.png"
+                    alt="Logo de InfoSys"
+                    class="brand-logo"
+                    width="28"
+                    height="28"
+                >
+            </button>
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-name">InfoSys · Administración</span>
+            </a>
+        </div>
+
+        <nav class="header-actions" aria-label="Configuración">
+            <a
+                href="./configuracion.html"
+                class="nav-config-link"
+                aria-label="Configuración"
+                title="Configuración"
+            >
+                <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                <span class="sr-only" data-i18n="nav_config">Configuración</span>
+            </a>
+        </nav>
+    </header>
+
+    <main id="admin-main" class="admin-container" hidden>
+        <div class="admin-topbar-bar">
+            <a href="./productos.html" class="btn-header-link" data-i18n="ver_catalogo">Ver Catálogo</a>
+            <button type="button" id="btn-logout" class="btn-logout" data-i18n="cerrar_sesion">Cerrar Sesión</button>
+        </div>
+
+        <!-- AGENDA DE PEDIDOS -->
+        <section class="card-section" aria-labelledby="agenda-title">
+            <div class="section-top">
+                <div>
+                    <h1 id="agenda-title" data-i18n="agenda_titulo">Agenda de Pedidos e Impresiones</h1>
+                    <p class="section-subtitle" data-i18n="agenda_subtitulo">
+                        Gestioná estados, contactá por WhatsApp o eliminá registros finalizados.
+                    </p>
+                </div>
+
+                <div class="toolbar-filters">
+                    <div class="filter-group">
+                        <label for="buscar-pedido" data-i18n="buscar_label">Buscar:</label>
+                        <input
+                            type="search"
+                            id="buscar-pedido"
+                            class="search-input"
+                            placeholder="Cliente, teléfono o producto..."
+                            data-i18n-placeholder="buscar_pedido_placeholder"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filtro-estado" data-i18n="estado_label">Estado:</label>
+                        <select id="filtro-estado">
+                            <option value="todos" data-i18n="estado_todos">Todos</option>
+                            <option value="Pendiente" data-i18n="estado_pendiente">Pendiente</option>
+                            <option value="En proceso" data-i18n="estado_proceso">En proceso</option>
+                            <option value="Listo" data-i18n="estado_listo">Listo</option>
+                            <option value="Entregado" data-i18n="estado_entregado">Entregado</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="agenda-list" class="table-responsive" aria-live="polite">
+                <p class="status-message" data-i18n="cargando_agenda">Cargando agenda...</p>
+            </div>
+        </section>
+
+        <!-- AGREGAR PRODUCTO AL CATÁLOGO -->
+        <section class="card-section" aria-labelledby="form-prod-title">
+            <h2 id="form-prod-title" data-i18n="agregar_prod_titulo">Agregar Producto al Catálogo</h2>
+            <p class="section-subtitle" data-i18n="agregar_prod_subtitulo">
+                Completá los datos, asigná una categoría y subí una imagen del producto.
+            </p>
+
+            <div id="product-form-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+            <form id="product-form" novalidate>
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="nombre-prod" data-i18n="label_nombre_prod">Nombre del Producto</label>
+                        <input
+                            type="text"
+                            id="nombre-prod"
+                            name="nombre"
+                            required
+                            placeholder="Ej: Soporte articulado para auriculares"
+                            data-i18n-placeholder="placeholder_nombre_prod"
+                        >
+                    </div>
+
+                    <div class="input-field">
+                        <label for="categoria-prod" data-i18n="label_categoria_prod">Categoría</label>
+                        <input
+                            type="text"
+                            id="categoria-prod"
+                            name="categoria"
+                            list="categorias-sugeridas"
+                            required
+                            placeholder="Ej: Soportes"
+                            data-i18n-placeholder="placeholder_categoria_prod"
+                        >
+                        <datalist id="categorias-sugeridas">
+                            <option value="Soportes"></option>
+                            <option value="Organizadores"></option>
+                            <option value="Decoración"></option>
+                            <option value="Repuestos"></option>
+                            <option value="Accesorios"></option>
+                            <option value="Personalizados"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="desc-prod" data-i18n="label_desc_prod">Descripción</label>
+                    <textarea
+                        id="desc-prod"
+                        name="descripcion"
+                        rows="3"
+                        placeholder="Detalles, material (PLA/PETG), medidas o compatibilidad..."
+                        data-i18n-placeholder="placeholder_desc_prod"
+                    ></textarea>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="precio-prod" data-i18n="label_precio_prod">Precio ($)</label>
+                        <input
+                            type="number"
+                            id="precio-prod"
+                            name="precio"
+                            step="0.01"
+                            min="0"
+                            required
+                            placeholder="0.00"
+                        >
+                    </div>
+
+                    <div class="input-field">
+                        <label for="imagen-prod" data-i18n="label_imagen_prod">Imagen</label>
+                        <input
+                            type="file"
+                            id="imagen-prod"
+                            name="imagen"
+                            accept="image/jpeg,image/png,image/webp"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="activo-prod" name="activo" checked>
+                    <label for="activo-prod" data-i18n="label_activo_prod">
+                        Publicar producto activo inmediatamente en el catálogo
+                    </label>
+                </div>
+
+                <button type="submit" id="btn-guardar" class="btn-primary" data-i18n="btn_guardar_prod">
+                    Guardar Producto
+                </button>
+            </form>
+        </section>
+
+        <!-- PRODUCTOS EN CATÁLOGO (BUSCADOR + CATEGORÍAS + MODIFICAR / PAUSAR / ELIMINAR) -->
+        <section class="card-section" aria-labelledby="lista-prod-title">
+            <div class="section-top">
+                <div>
+                    <h2 id="lista-prod-title" data-i18n="lista_prod_titulo">Productos en Catálogo</h2>
+                    <p class="section-subtitle" data-i18n="lista_prod_subtitulo">
+                        Filtrá por texto, categoría o estado; editá, pausá o eliminá artículos.
+                    </p>
+                </div>
+
+                <div class="toolbar-filters">
+                    <div class="filter-group">
+                        <label for="buscar-producto" data-i18n="buscar_label">Buscar:</label>
+                        <input
+                            type="search"
+                            id="buscar-producto"
+                            class="search-input"
+                            placeholder="Nombre, categoría o detalle..."
+                            data-i18n-placeholder="buscar_prod_placeholder"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filtro-categoria" data-i18n="categoria_filtro_label">Categoría:</label>
+                        <select id="filtro-categoria">
+                            <option value="todas" data-i18n="todas_categorias">Todas las categorías</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filtro-estado-prod" data-i18n="estado_label">Estado:</label>
+                        <select id="filtro-estado-prod">
+                            <option value="todos" data-i18n="estado_todos">Todos</option>
+                            <option value="activos" data-i18n="estado_activos">Activos</option>
+                            <option value="pausados" data-i18n="estado_pausados">Pausados</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-product-list" class="table-responsive" aria-live="polite">
+                <p class="status-message" data-i18n="cargando_productos">Cargando productos...</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA MODIFICAR PRODUCTO -->
+    <div
+        id="edit-product-modal"
+        class="modal-backdrop"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-product-title"
+    >
+        <div class="modal-card modal-card--wide">
+            <div class="modal-header">
+                <h3 id="edit-product-title" data-i18n="modal_editar_titulo">Modificar Producto</h3>
+                <button
+                    type="button"
+                    id="btn-cerrar-modal-edit"
+                    class="modal-close"
+                    aria-label="Cerrar ventana"
+                >&times;</button>
+            </div>
+
+            <form id="edit-product-form" novalidate>
+                <input type="hidden" id="edit-prod-id">
+                <input type="hidden" id="edit-prod-imagen-actual">
+
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="edit-nombre-prod" data-i18n="label_nombre_prod">Nombre del Producto</label>
+                        <input type="text" id="edit-nombre-prod" name="nombre" required>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="edit-categoria-prod" data-i18n="label_categoria_prod">Categoría</label>
+                        <input
+                            type="text"
+                            id="edit-categoria-prod"
+                            name="categoria"
+                            list="categorias-sugeridas"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="edit-desc-prod" data-i18n="label_desc_prod">Descripción</label>
+                    <textarea id="edit-desc-prod" name="descripcion" rows="3"></textarea>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-field">
+                        <label for="edit-precio-prod" data-i18n="label_precio_prod">Precio ($)</label>
+                        <input type="number" id="edit-precio-prod" name="precio" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="edit-imagen-prod" data-i18n="label_cambiar_imagen">Cambiar Imagen (opcional)</label>
+                        <input type="file" id="edit-imagen-prod" name="imagen" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="edit-activo-prod" name="activo">
+                    <label for="edit-activo-prod" data-i18n="label_edit_activo">
+                        Producto activo (visible en catálogo)
+                    </label>
+                </div>
+
+                <p id="edit-product-error" class="status-message status-message--error" hidden></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancelar-edit" class="btn-ghost" data-i18n="btn_cancelar">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="btn-guardar-edicion" class="btn-secondary" data-i18n="btn_guardar_cambios">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p data-i18n="footer_texto">&copy; 2026 InfoSys - Agenda y Gestión de Impresión 3D</p>
+    </footer>
+
+    <script src="./js/preferencias.js" type="module"></script>
+    <script src="./js/logo-lightbox.js" type="module"></script>
+    <script src="./js/pwa.js" type="module"></script>
+    <script src="./js/administracion.js" type="module"></script>
+</body>
+</html>

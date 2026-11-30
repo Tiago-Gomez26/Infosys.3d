@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InfoSys: agenda y gestión de impresiones 3D, piezas estándar y proyectos personalizados.">
+    <title>InfoSys | Bienvenida</title>
+    <link rel="icon" type="image/png" href="./assets/logo.infosys.png">
+    <link rel="stylesheet" href="./css/bienvenida.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="nav-brand-group">
+                <button
+                    type="button"
+                    class="brand-logo-btn"
+                    data-logo-lightbox-trigger
+                    data-logo-src="./assets/logo.infosys.numero.png"
+                    data-logo-alt="Logo de InfoSys"
+                    aria-label="Ver logo de InfoSys en grande"
+                    title="Ver logo"
+                >
+                    <img
+                        src="./assets/logo.infosys.png"
+                        alt="Logo de InfoSys"
+                        class="brand-logo"
+                        width="28"
+                        height="28"
+                    >
+                </button>
+                <a href="./index.html" class="nav-brand">
+                    <span class="brand-name">InfoSys</span>
+                </a>
+            </div>
+
+            <nav class="nav-links" aria-label="Configuración">
+                <a
+                    href="./configuracion.html"
+                    class="nav-config-link"
+                    aria-label="Configuración"
+                    title="Configuración"
+                >
+                    <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                    <span class="sr-only" data-i18n="nav_config">Configuración</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="welcome-container">
+        <section class="welcome-card" aria-labelledby="welcome-title">
+            <h1 id="welcome-title" data-i18n="welcome_title">Bienvenido a InfoSys</h1>
+            <p class="welcome-subtitle" data-i18n="welcome_subtitle">
+                Consultá nuestro catálogo de piezas disponibles, coordiná tu pedido en pocos pasos o solicitá un proyecto personalizado sin necesidad de iniciar sesión.
+            </p>
+
+            <div class="steps-summary" aria-label="Pasos simples para pedir">
+                <div class="step-item">
+                    <span class="step-number" aria-hidden="true">1</span>
+                    <div>
+                        <strong data-i18n="step_1_title">Revisá el catálogo</strong>
+                        <p data-i18n="step_1_desc">Explorá los productos y modelos disponibles.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number" aria-hidden="true">2</span>
+                    <div>
+                        <strong data-i18n="step_2_title">Completá el formulario</strong>
+                        <p data-i18n="step_2_desc">Ingresá tus datos, elegí producto y color, o pedí un diseño a medida.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number" aria-hidden="true">3</span>
+                    <div>
+                        <strong data-i18n="step_3_title">Confirmá tu encargo</strong>
+                        <p data-i18n="step_3_desc">Enviá tu solicitud para agendar y coordinar la fabricación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-group">
+                <a href="./productos.html" class="btn-primary" data-i18n="btn_explorar">Explorar Productos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p data-i18n="footer_texto">&copy; 2026 InfoSys - Agenda y Gestión de Impresión 3D</p>
+    </footer>
+
+    <script src="./js/preferencias.js" type="module"></script>
+    <script src="./js/logo-lightbox.js" type="module"></script>
+    <script src="./js/bienvenida.js" type="module"></script>
+</body>
+</html>

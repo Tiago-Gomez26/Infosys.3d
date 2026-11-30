@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Preferencias de visualización, accesibilidad e idioma en InfoSys.">
+    <meta name="theme-color" content="#243247">
+    <title>InfoSys | Configuración</title>
+    <link rel="icon" type="image/png" href="./assets/logo.infosys.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./css/configuracion.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand-group">
+            <button
+                type="button"
+                class="brand-logo-btn"
+                data-logo-lightbox-trigger
+                data-logo-src="./assets/logo.infosys.numero.png"
+                data-logo-alt="Logo de InfoSys"
+                aria-label="Ver logo de InfoSys en grande"
+                title="Ver logo"
+            >
+                <img
+                    src="./assets/logo.infosys.png"
+                    alt="Logo de InfoSys"
+                    class="brand-logo"
+                    width="28"
+                    height="28"
+                >
+            </button>
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-name">InfoSys</span>
+            </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Configuración">
+            <a
+                href="./configuracion.html"
+                class="nav-config-link active"
+                aria-label="Configuración"
+                title="Configuración"
+            >
+                <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                <span class="sr-only" data-i18n="nav_config">Configuración</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="config-container">
+        <section class="config-header" aria-labelledby="config-title">
+            <h1 id="config-title" data-i18n="config_titulo">Configuración</h1>
+            <p data-i18n="config_subtitulo">
+                Ajustá cómo se ve la aplicación en tu dispositivo. Los cambios se guardan automáticamente.
+            </p>
+        </section>
+
+        <div class="config-grid">
+            <section class="config-card" aria-labelledby="tema-heading">
+                <h2 id="tema-heading" data-i18n="tema_titulo">Apariencia</h2>
+                <p data-i18n="tema_desc">Elegí entre modo claro y modo oscuro para descansar la vista.</p>
+                <div class="option-group" role="group" aria-label="Modo de color">
+                    <button type="button" class="option-btn" data-theme="claro" data-i18n="tema_claro">
+                        Modo claro
+                    </button>
+                    <button type="button" class="option-btn" data-theme="oscuro" data-i18n="tema_oscuro">
+                        Modo oscuro
+                    </button>
+                </div>
+            </section>
+
+            <section class="config-card" aria-labelledby="letra-heading">
+                <h2 id="letra-heading" data-i18n="letra_titulo">Tamaño de letra</h2>
+                <p data-i18n="letra_desc">Agrandá los textos para leer con mayor comodidad.</p>
+                <div class="option-group" role="group" aria-label="Tamaño de letra">
+                    <button type="button" class="option-btn" data-font-size="normal" data-i18n="letra_normal">
+                        Normal
+                    </button>
+                    <button type="button" class="option-btn" data-font-size="grande" data-i18n="letra_grande">
+                        Grande
+                    </button>
+                    <button type="button" class="option-btn" data-font-size="extra" data-i18n="letra_extra">
+                        Muy grande
+                    </button>
+                </div>
+            </section>
+
+            <section class="config-card" aria-labelledby="idioma-heading">
+                <h2 id="idioma-heading" data-i18n="idioma_titulo">Idioma</h2>
+                <p data-i18n="idioma_desc">Seleccioná el idioma de la interfaz.</p>
+                <div class="option-group" role="group" aria-label="Idioma de la interfaz">
+                    <button type="button" class="option-btn" data-lang="es">
+                        Español
+                    </button>
+                    <button type="button" class="option-btn" data-lang="en">
+                        English
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <div class="config-footer-actions">
+            <div class="footer-left-group">
+                <button type="button" id="btn-restablecer-config" class="btn-reset" data-i18n="restablecer">
+                    Restablecer valores por defecto
+                </button>
+                <a
+                    href="./login.html"
+                    id="mini-login-btn"
+                    class="mini-login-btn"
+                    data-i18n="mini_login"
+                >
+                    Login
+                </a>
+            </div>
+            <span id="config-status-msg" class="config-status" role="status" aria-live="polite"></span>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p data-i18n="footer_texto">&copy; 2026 InfoSys - Agenda y Gestión de Impresión 3D</p>
+    </footer>
+
+    <script src="./js/preferencias.js" type="module"></script>
+    <script src="./js/logo-lightbox.js" type="module"></script>
+    <script src="./js/pwa.js" type="module"></script>
+    <script src="./js/configuracion.js" type="module"></script>
+</body>
+</html>

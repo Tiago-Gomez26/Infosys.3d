@@ -1,0 +1,10 @@
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+
+# Archivos del sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

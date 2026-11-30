@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de pedidos y proyectos personalizados de impresión 3D en InfoSys.">
+    <meta name="theme-color" content="#243247">
+    <title>InfoSys | Formulario de Pedido</title>
+    <link rel="icon" type="image/png" href="./assets/logo.infosys.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./css/formularios.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand-group">
+            <button
+                type="button"
+                class="brand-logo-btn"
+                data-logo-lightbox-trigger
+                data-logo-src="./assets/logo.infosys.numero.png"
+                data-logo-alt="Logo de InfoSys"
+                aria-label="Ver logo de InfoSys en grande"
+                title="Ver logo"
+            >
+                <img
+                    src="./assets/logo.infosys.png"
+                    alt="Logo de InfoSys"
+                    class="brand-logo"
+                    width="28"
+                    height="28"
+                >
+            </button>
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-name">InfoSys</span>
+            </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Configuración">
+            <a
+                href="./configuracion.html"
+                class="nav-config-link"
+                aria-label="Configuración"
+                title="Configuración"
+            >
+                <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                <span class="sr-only" data-i18n="nav_config">Configuración</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <section class="form-card" aria-labelledby="form-title">
+            <h1 id="form-title" data-i18n="form_titulo">Solicitud de Pedido</h1>
+            <p class="form-subtitle" data-i18n="form_subtitulo">
+                Completá tus datos de contacto, seleccioná un producto o indicá si querés un proyecto personalizado.
+            </p>
+
+            <div
+                id="form-feedback"
+                class="feedback-box"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+            <form id="order-form" novalidate>
+                <fieldset class="form-group">
+                    <legend data-i18n="legend_datos">Datos Personales</legend>
+
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="nombre" data-i18n="label_nombre">Nombre</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                required
+                                autocomplete="given-name"
+                                placeholder="Ingrese su nombre"
+                                data-i18n-placeholder="placeholder_nombre"
+                            >
+                        </div>
+                        <div class="input-field">
+                            <label for="apellido" data-i18n="label_apellido">Apellido</label>
+                            <input
+                                type="text"
+                                id="apellido"
+                                name="apellido"
+                                required
+                                autocomplete="family-name"
+                                placeholder="Ingrese su apellido"
+                                data-i18n-placeholder="placeholder_apellido"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="telefono" data-i18n="label_telefono">Teléfono</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            required
+                            autocomplete="tel"
+                            placeholder="Ej: 3571000000"
+                            data-i18n-placeholder="placeholder_telefono"
+                        >
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend data-i18n="legend_producto">Selección de Producto y Color</legend>
+
+                    <div id="catalog-product-box" class="input-field">
+                        <label for="producto-select" data-i18n="label_producto">Producto</label>
+                        <select id="producto-select" name="producto">
+                            <option value="" data-i18n="opcion_producto_default">-- Seleccione un producto --</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="color-select" data-i18n="label_color">Color Disponible</label>
+                        <select id="color-select" name="color">
+                            <option value="" data-i18n="opcion_color_default">-- Seleccione un color --</option>
+                            <option value="Negro Mate" data-i18n="color_negro_mate">Negro Mate</option>
+                            <option value="Blanco Perla" data-i18n="color_blanco_perla">Blanco Perla</option>
+                            <option value="Gris Titanio" data-i18n="color_gris_titanio">Gris Titanio</option>
+                            <option value="Azul Marino" data-i18n="color_azul_marino">Azul Marino</option>
+                            <option value="Rojo Sobrio" data-i18n="color_rojo_sobrio">Rojo Sobrio</option>
+                            <option value="Transparente" data-i18n="color_transparente">Transparente</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-group">
+                    <legend data-i18n="legend_personalizado">Proyecto Personalizado</legend>
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="check-personalizado" name="es_personalizado">
+                        <label for="check-personalizado" data-i18n="check_personalizado">
+                            Deseo solicitar un proyecto personalizado
+                        </label>
+                    </div>
+
+                    <div id="custom-project-box" class="custom-box" hidden>
+                        <label for="detalle-personalizado" data-i18n="label_detalle_personalizado">
+                            Descripción del proyecto personalizado
+                        </label>
+                        <textarea
+                            id="detalle-personalizado"
+                            name="detalle_personalizado"
+                            rows="4"
+                            placeholder="Indicá medidas, características, material o enlace de referencia..."
+                            data-i18n-placeholder="placeholder_detalle_personalizado"
+                        ></textarea>
+                    </div>
+                </fieldset>
+
+                <p class="privacy-notice" data-i18n="aviso_privacidad">
+                    Los datos ingresados se utilizarán exclusivamente para registrar tu pedido y coordinar la entrega por WhatsApp.
+                </p>
+
+                <button type="submit" id="btn-submit-order" class="btn-submit" data-i18n="btn_enviar">
+                    Enviar Pedido
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p data-i18n="footer_texto">&copy; 2026 InfoSys - Agenda y Gestión de Impresión 3D</p>
+    </footer>
+
+    <script src="./js/preferencias.js" type="module"></script>
+    <script src="./js/logo-lightbox.js" type="module"></script>
+    <script src="./js/pwa.js" type="module"></script>
+    <script src="./js/formularios.js" type="module"></script>
+</body>
+</html>

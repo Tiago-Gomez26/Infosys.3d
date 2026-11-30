@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de piezas y trabajos de impresión 3D disponibles en InfoSys.">
+    <meta name="theme-color" content="#243247">
+    <title>InfoSys | Productos</title>
+    <link rel="icon" type="image/png" href="./assets/logo.infosys.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./css/productos.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand-group">
+            <button
+                type="button"
+                class="brand-logo-btn"
+                data-logo-lightbox-trigger
+                data-logo-src="./assets/logo.infosys.numero.png"
+                data-logo-alt="Logo de InfoSys"
+                aria-label="Ver logo de InfoSys en grande"
+                title="Ver logo"
+            >
+                <img
+                    src="./assets/logo.infosys.png"
+                    alt="Logo de InfoSys"
+                    class="brand-logo"
+                    width="28"
+                    height="28"
+                >
+            </button>
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-name">InfoSys</span>
+            </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Configuración y acceso">
+            <a
+                href="./configuracion.html"
+                class="nav-config-link"
+                aria-label="Configuración"
+                title="Configuración"
+            >
+                <span class="gear-icon" aria-hidden="true">&#9881;</span>
+                <span class="sr-only" data-i18n="nav_config">Configuración</span>
+            </a>
+            <a
+                href="./login.html"
+                id="nav-admin-link"
+                class="nav-admin-link"
+                hidden
+                data-i18n="nav_admin"
+            >
+                Panel de administración
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section class="section-header" aria-labelledby="catalogo-title">
+            <h1 id="catalogo-title" data-i18n="catalogo_titulo">Catálogo de Productos</h1>
+            <p data-i18n="catalogo_subtitulo">
+                Tocá un producto para ver todos sus detalles o pasá directo al formulario para pedirlo.
+            </p>
+
+            <div class="catalog-controls" role="region" aria-label="Filtros del catálogo">
+                <div class="control-field control-field--search">
+                    <label for="buscar-catalogo" class="sr-only" data-i18n="buscar_label">
+                        Buscar producto en el catálogo
+                    </label>
+                    <input
+                        type="search"
+                        id="buscar-catalogo"
+                        placeholder="Buscar por nombre o descripción..."
+                        data-i18n-placeholder="buscar_placeholder"
+                    >
+                </div>
+                <div class="control-field">
+                    <label for="filtro-categoria-catalogo" class="sr-only" data-i18n="categoria_label">
+                        Filtrar por categoría
+                    </label>
+                    <select id="filtro-categoria-catalogo">
+                        <option value="todas" data-i18n="todas_categorias">Todas las categorías</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div id="product-grid" class="product-grid" aria-live="polite">
+            <p class="status-message" data-i18n="cargando_catalogo">Cargando catálogo...</p>
+        </div>
+    </main>
+
+    <!-- Mini pantalla / modal de detalle del producto -->
+    <div
+        id="product-detail-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-prod-title"
+        hidden
+    >
+        <div class="modal-card">
+            <div class="modal-header">
+                <span id="modal-prod-categoria" class="product-category modal-category-badge">General</span>
+                <button
+                    type="button"
+                    id="btn-cerrar-modal-prod"
+                    class="modal-close"
+                    aria-label="Cerrar detalle del producto"
+                >&times;</button>
+            </div>
+
+            <div id="modal-prod-media" class="modal-media"></div>
+
+            <div class="modal-body">
+                <h2 id="modal-prod-title"></h2>
+                <p id="modal-prod-desc" class="modal-desc"></p>
+                <div id="modal-prod-price" class="modal-price"></div>
+                <div class="modal-actions">
+                    <a
+                        id="modal-prod-order-link"
+                        href="./formularios.html"
+                        class="btn-order"
+                        data-i18n="solicitar_producto"
+                    >
+                        Solicitar este producto
+                    </a>
+                    <button
+                        type="button"
+                        id="btn-cerrar-modal-sec"
+                        class="btn-secondary"
+                        data-i18n="cerrar_modal"
+                    >
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p data-i18n="footer_texto">&copy; 2026 InfoSys - Agenda y Gestión de Impresión 3D</p>
+    </footer>
+
+    <script src="./js/preferencias.js" type="module"></script>
+    <script src="./js/logo-lightbox.js" type="module"></script>
+    <script src="./js/pwa.js" type="module"></script>
+    <script src="./js/productos.js" type="module"></script>
+</body>
+</html>
